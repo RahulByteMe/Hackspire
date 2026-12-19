@@ -76,6 +76,8 @@ npm install
 
 ## Step 2: Create `.env` file inside backend
 
+Use `backend/.env.example` as a starting point. Set `FRONTEND_URL` to the origin serving the frontend when deploying it somewhere other than `http://localhost:5173`.
+
 PORT=9000  
 
 MONGO_URI=your_mongodb_connection_string  
@@ -85,7 +87,7 @@ TWILIO_AUTH=your_twilio_auth_token
 TWILIO_PHONE=your_twilio_phone_number  
 
 PRIVATE_KEY=your_admin_wallet_private_key  
-RPC_URL=https://sepolia.infura.io/v3/YOUR_INFURA_KEY  
+SEPOLIA_RPC_URL=https://sepolia.infura.io/v3/YOUR_INFURA_KEY
 
 CONTRACT_ADDRESS=your_deployed_contract_address  
 
@@ -115,7 +117,7 @@ npm install
 
 ## Step 2: Create `.env` file inside frontend
 
-VITE_API_URL=http://localhost:9000/api  
+Set `VITE_API_URL` to the backend origin (for example, `http://localhost:9000`). The frontend adds `/api` automatically.
 VITE_CONTRACT_ADDRESS=your_deployed_contract_address  
 
 

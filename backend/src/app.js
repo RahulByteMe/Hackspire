@@ -1,16 +1,20 @@
 import express from "express";
 import cors from "cors";
+import dotenv from "dotenv";
 
 import otpRoutes from "./routes/verification.routes.js";
 import electionRoutes from "./routes/election.routes.js";
 import voteRoutes from "./routes/vote.routes.js";
 import getResults from "./routes/result.routes.js";
 
+dotenv.config();
+
 const app = express();
+const frontendOrigin = process.env.FRONTEND_URL || "http://localhost:5173";
 
 // Middlewares
 app.use(cors({
-  origin: "http://localhost:5173", // your frontend
+  origin: frontendOrigin,
   credentials: true
 }));
 
